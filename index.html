@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EZEMA Ale Zone — Membership Registration Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-slip, #printable-slip * { visibility: visible; }
+      #printable-slip {
+        position: fixed;
+        inset: 0;
+        background: white;
+        padding: 24px;
+        z-index: 9999;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white font-extrabold flex items-center justify-center shadow-sm">
+          EZ
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">
+              Ethiopian Citizens for Social Justice (EZEMA)
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Ale Zone Registry
+            </span>
+          </div>
+          <p class="text-xs text-slate-500">South Ethiopia Regional State • Kolango Zuriya &amp; Kolango Ketema</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          Local / Ready for Cloud
+        </span>
+
+        <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
+          <button id="tab-register" onclick="switchView('register')" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
+            Registration
+          </button>
+          <button id="tab-console" onclick="switchView('console')" class="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            Registry Console (<span id="header-count">0</span>)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-6">
+
+    <!-- ==================== REGISTRATION VIEW ==================== -->
+    <section id="view-register" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Left / Main Column: Social Feed Registration Card -->
+      <div class="lg:col-span-8 space-y-5">
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- Post Header -->
+          <div class="p-4 sm:p-5 border-b border-slate-100 flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-700 to-teal-800 text-white font-bold flex items-center justify-center text-sm shadow">
+                ኢዜማ
+              </div>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold text-slate-900 text-sm sm:text-base">EZEMA — Ale Zone Coordination Office</span>
+                  <svg class="w-4 h-4 text-sky-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <p class="text-xs text-slate-500">Kolango Town, Dagayeto • Official Membership Registration Drive</p>
+              </div>
+            </div>
+
+            <button onclick="copyFacebookPost()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+              Copy Facebook Post
+            </button>
+          </div>
+
+          <!-- Announcement Copy -->
+          <div class="px-4 sm:px-5 pt-4 pb-3 space-y-2">
+            <h2 id="portal-headline" class="text-lg sm:text-xl font-extrabold text-slate-900">
+              Official Party Membership Registration — Ale Zone (Kolango)
+            </h2>
+            <p id="portal-description" class="text-sm text-slate-600 leading-relaxed">
+              Residents of <strong>Kolango Zuriya</strong> and <strong>Kolango Ketema</strong> in Ale Zone, South Ethiopia Regional State are invited to complete their membership registration below and receive an instant digital confirmation slip.
+            </p>
+          </div>
+
+          <!-- Registration Form -->
+          <form id="registration-form" class="p-4 sm:p-5 pt-2 space-y-5">
+
+            <!-- Participation Track Selection -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
+                Participation Track (Stage Membership) <span class="text-rose-600">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="track-cards">
+                <label class="cursor-pointer">
+                  <input type="radio" name="track" value="Gold Stage Membership" class="peer sr-only" checked>
+                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-amber-500 peer-checked:bg-amber-50/70 hover:border-slate-300 transition">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold text-amber-800">GOLD STAGE</span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 mt-1">Senior / Active Mobilizer &amp; Sponsor Track</p>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="track" value="Silver Stage Membership" class="peer sr-only">
+                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-slate-600 peer-checked:bg-slate-100/80 hover:border-slate-300 transition">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold text-slate-800">SILVER STAGE</span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 mt-1">Regular Contributing Member Track</p>
+                  </div>
+                </label>
+
+                <label class="cursor-pointer">
+                  <input type="radio" name="track" value="Bronze Stage Membership" class="peer sr-only">
+                  <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-orange-600 peer-checked:bg-orange-50/70 hover:border-slate-300 transition">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-extrabold text-orange-800">BRONZE STAGE</span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-orange-600"></span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 mt-1">General / Youth &amp; New Entrant Track</p>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Personal Identity Fields -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-6">
+                <label for="fullName" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Full Name (ሙሉ ስም) <span class="text-rose-600">*</span>
+                </label>
+                <input type="text" id="fullName" required placeholder="e.g., Abebe Kebede Tadesse"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
+              </div>
+
+              <div class="sm:col-span-3">
+                <label for="age" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Age (ዕድሜ) <span class="text-rose-600">*</span>
+                </label>
+                <input type="number" id="age" min="18" max="120" required placeholder="18+"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600" />
+              </div>
+
+              <div class="sm:col-span-3">
+                <label for="sex" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Sex (ፆታ) <span class="text-rose-600">*</span>
+                </label>
+                <select id="sex" required
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600">
+                  <option value="">Select...</option>
+                  <option value="Male">Male (ወንድ)</option>
+                  <option value="Female">Female (ሴት)</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Administrative Hierarchy Fields -->
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Administrative Location (አድራሻ)
+                </span>
+                <span class="text-[11px] text-emerald-700 font-medium">Ale Zone Hierarchy</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="region" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Region (ክልል) <span class="text-rose-600">*</span>
+                  </label>
+                  <input type="text" id="region" value="South Ethiopia" required
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                </div>
+
+                <div>
+                  <label for="zone" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Zone (ዞን) <span class="text-rose-600">*</span>
+                  </label>
+                  <input type="text" id="zone" value="Ale" required
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                </div>
+
+                <div>
+                  <label for="woreda" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Woreda / Town (ወረዳ / ከተማ) <span class="text-rose-600">*</span>
+                  </label>
+                  <select id="woreda" required onchange="updateKebeleOptions()"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    <option value="Kolango Zuriya">Kolango Zuriya</option>
+                    <option value="Kolango Ketema">Kolango Ketema</option>
+                    <option value="Other">Other / Specify</option>
+                  </select>
+                  <input type="text" id="customWoreda" placeholder="Enter Woreda/Town name"
+                    class="hidden mt-2 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                </div>
+
+                <div>
+                  <label for="kebele" class="block text-xs font-semibold text-slate-700 mb-1">
+                    Kebele (ቀበሌ) <span class="text-rose-600">*</span>
+                  </label>
+                  <select id="kebele" required onchange="toggleCustomKebele()"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  </select>
+                  <input type="text" id="customKebele" placeholder="Enter Kebele name"
+                    class="hidden mt-2 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Applicant Contact & Branch Status -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="applicantPhone" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Applicant Phone Number (Optional)
+                </label>
+                <input type="tel" id="applicantPhone" placeholder="+251 9..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+              </div>
+
+              <div>
+                <label for="branchStatus" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Local Branch / Coordinator Status
+                </label>
+                <select id="branchStatus"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                  <option value="New Member Applicant">New Member Applicant</option>
+                  <option value="Existing Member Transfer">Existing Member Transfer</option>
+                  <option value="Local Coordinator Interest">Local Coordinator Interest</option>
+                  <option value="Volunteer / Mobilizer">Volunteer / Mobilizer</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <span>Complete Membership Registration</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </button>
+          </form>
+
+          <!-- Social Engagement Bar -->
+          <div class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+            <div class="flex items-center gap-4">
+              <button type="button" onclick="toggleLike()" id="like-btn" class="inline-flex items-center gap-1.5 font-semibold hover:text-emerald-700 transition">
+                <span>👍</span>
+                <span>Support (<span id="like-count">24</span>)</span>
+              </button>
+              <button type="button" onclick="document.getElementById('comments-box').classList.toggle('hidden')" class="inline-flex items-center gap-1.5 font-semibold hover:text-emerald-700 transition">
+                <span>💬</span>
+                <span>Community Notes (<span id="comment-count">0</span>)</span>
+              </button>
+            </div>
+            <span class="text-slate-400">EZEMA Ale Zone</span>
+          </div>
+
+          <!-- Comments Drawer -->
+          <div id="comments-box" class="hidden p-4 sm:p-5 bg-white border-t border-slate-200 space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Community Questions &amp; Notes</h3>
+            <div id="comments-list" class="space-y-2 max-h-48 overflow-y-auto"></div>
+            <div class="flex gap-2">
+              <input type="text" id="comment-author" placeholder="Your name" class="w-1/3 rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+              <input type="text" id="comment-text" placeholder="Write a message or question..." class="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs" />
+              <button type="button" onclick="addComment()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Post</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Instant Confirmation Slip (Shown after submission) -->
+        <div id="confirmation-card" class="hidden bg-white rounded-2xl border-2 border-emerald-600 shadow-md overflow-hidden">
+          <div id="printable-slip" class="p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
+                  REGISTRATION CONFIRMED
+                </span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-1">
+                  EZEMA — Ale Zone Membership Slip
+                </h3>
+              </div>
+              <div class="text-right">
+                <p class="text-[11px] text-slate-500">Registration ID</p>
+                <p id="slip-id" class="font-mono font-bold text-sm text-emerald-800">EZ-ALE-0000</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <span class="text-slate-500 block">Full Name</span>
+                <strong id="slip-name" class="text-slate-900 text-sm">—</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">Age / Sex</span>
+                <strong id="slip-demographics" class="text-slate-900">—</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">Participation Track</span>
+                <strong id="slip-track" class="text-emerald-800">—</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">Region / Zone</span>
+                <strong id="slip-region-zone" class="text-slate-900">—</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">Woreda / Town</span>
+                <strong id="slip-woreda" class="text-slate-900">—</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">Kebele</span>
+                <strong id="slip-kebele" class="text-slate-900">—</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">Branch Status</span>
+                <strong id="slip-status" class="text-slate-900">—</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">Applicant Phone</span>
+                <strong id="slip-phone" class="text-slate-900">—</strong>
+              </div>
+              <div>
+                <span class="text-slate-500 block">Local Office Reference</span>
+                <strong class="text-slate-900">Kolango Town, Dagayeto (+251973899207)</strong>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+              <span>Office: Kolango town, Dagayeto, 100 meter above the square</span>
+              <span>Official Portal: https://ezemaparty.org/registration/</span>
+            </div>
+          </div>
+
+          <div class="px-5 py-3 bg-emerald-50 border-t border-emerald-200 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800">
+              Print / Save PDF Slip
+            </button>
+            <button type="button" onclick="resetFormForNext()" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold hover:bg-slate-50">
+              Register Another Member
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Local Office & Official Links -->
+      <aside class="lg:col-span-4 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold">
+              📍
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-sm">Ale Zone Local Office</h3>
+              <p class="text-xs text-slate-500">Kolango Coordination Center</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-slate-500 block font-medium">Office Address</span>
+              <p class="font-semibold text-slate-900 mt-0.5">
+                Kolango town, Dagayeto, 100 meter above the square.
+              </p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+              <div>
+                <span class="text-slate-500 block font-medium">Zone Office Phone</span>
+                <a href="tel:+251973899207" class="font-bold text-emerald-700 hover:underline text-sm">
+                  +251973899207
+                </a>
+              </div>
+              <button type="button" onclick="copyText('+251973899207', 'Office phone copied!')"
+                class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-semibold hover:bg-slate-100">
+                Copy
+              </button>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <span class="text-slate-500 block font-medium">Official EZEMA Websites</span>
+              <div class="flex flex-col gap-1.5">
+                <a href="https://ezemaparty.org/" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center justify-between px-3 py-2 rounded-lg bg-white border border-slate-200 hover:border-emerald-400 font-semibold text-slate-800 transition">
+                  <span>EZEMA Official Website</span>
+                  <span class="text-emerald-700">↗</span>
+                </a>
+                <a href="https://ezemaparty.org/registration/" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center justify-between px-3 py-2 rounded-lg bg-emerald-700 text-white hover:bg-emerald-800 font-semibold transition">
+                  <span>National Registration Page</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+              <p><strong>National HQ:</strong> Ras Desta Damtew St., Addis Ababa</p>
+              <p><strong>HQ Contact:</strong> +251 94 410 7661 • ethzema@gmail.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Covered Kebeles Quick Reference -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm">Covered Administrative Areas</h3>
+          <div class="text-xs space-y-2 text-slate-600">
+            <div>
+              <span class="font-bold text-slate-800">Kolango Ketema (2 Kebeles):</span>
+              <p class="mt-0.5">Kolango, Guma</p>
+            </div>
+            <div>
+              <span class="font-bold text-slate-800">Kolango Zuriya (15 Kebeles):</span>
+              <p class="mt-0.5 leading-relaxed">
+                Addis Oltima, Dega Mashile, Bole, Delbena Gama, Goroze, Gergema, Lalicho, Dugulo, Tsamaha, Digint, Lokite, Turuba, Gewada, Eyana, Qerqerte
+              </p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ==================== REGISTRY CONSOLE VIEW ==================== -->
+    <section id="view-console" class="hidden space-y-5">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Total Registered</span>
+          <p id="kpi-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Woreda Split (Zuriya / Ketema)</span>
+          <p id="kpi-woreda" class="text-lg font-extrabold text-emerald-700 mt-1">0 / 0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Tracks (Gold / Silver / Bronze)</span>
+          <p id="kpi-tracks" class="text-lg font-extrabold text-amber-700 mt-1">0 / 0 / 0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500">Average Member Age</span>
+          <p id="kpi-age" class="text-2xl font-extrabold text-slate-900 mt-1">—</p>
+        </div>
+      </div>
+
+      <!-- Filter & Export Toolbar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 flex-1">
+          <input type="text" id="filter-search" oninput="renderConsole()" placeholder="Search name, kebele, phone, ID..."
+            class="rounded-xl border border-slate-300 px-3 py-2 text-xs w-full sm:w-56" />
+          <select id="filter-woreda" onchange="renderConsole()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white">
+            <option value="">All Woredas/Towns</option>
+            <option value="Kolango Zuriya">Kolango Zuriya</option>
+            <option value="Kolango Ketema">Kolango Ketema</option>
+          </select>
+          <select id="filter-track" onchange="renderConsole()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white">
+            <option value="">All Tracks</option>
+            <option value="Gold Stage Membership">Gold Stage</option>
+            <option value="Silver Stage Membership">Silver Stage</option>
+            <option value="Bronze Stage Membership">Bronze Stage</option>
+          </select>
+          <select id="filter-sex" onchange="renderConsole()" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white">
+            <option value="">All Sex</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="exportCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
+            Export CSV
+          </button>
+          <button type="button" onclick="clearAllRecords()" class="px-3 py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold">
+            Clear Local Demo
+          </button>
+        </div>
+      </div>
+
+      <!-- Registry Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
+              <th class="py-3 px-4">ID</th>
+              <th class="py-3 px-4">Full Name</th>
+              <th class="py-3 px-4">Age / Sex</th>
+              <th class="py-3 px-4">Woreda / Kebele</th>
+              <th class="py-3 px-4">Track</th>
+              <th class="py-3 px-4">Status</th>
+              <th class="py-3 px-4">Phone</th>
+            </tr>
+          </thead>
+          <tbody id="registry-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+
+  <!-- Optional Firebase Config Hook (Paste your firebaseConfig object inside window.__firebase_config to enable live cloud sync) -->
+  <script>
+    // To enable multi-device Firebase Firestore sync when hosting publicly,
+    // replace null below with your Firebase Web App config object:
+    // window.__firebase_config = { apiKey: "...", authDomain: "...", projectId: "...", ... };
+    window.__firebase_config = window.__firebase_config || null;
+    window.__app_id = window.__app_id || "ezema-ale-zone-kolango";
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const KEBELES_BY_WOREDA = {
+      "Kolango Zuriya": [
+        "Addis Oltima", "Dega Mashile", "Bole", "Delbena Gama", "Goroze",
+        "Gergema", "Lalicho", "Dugulo", "Tsamaha", "Digint",
+        "Lokite", "Turuba", "Gewada", "Eyana", "Qerqerte"
+      ],
+      "Kolango Ketema": [
+        "Kolango", "Guma"
+      ]
+    };
+
+    const STORAGE_KEY = "ezema_ale_zone_registration_v1";
+    const COMMENTS_KEY = "ezema_ale_zone_comments_v1";
+
+    let registrations = [];
+    let comments = [];
+    let likes = 24;
+    let liked = false;
+    let db = null;
+    let useCloud = false;
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+    window.showToast = showToast;
+
+    window.copyText = function(text, label) {
+      navigator.clipboard.writeText(text).then(() => showToast(label || "Copied!"));
+    };
+
+    window.copyFacebookPost = function() {
+      const url = window.location.href;
+      const post = `የኢትዮጵያ ዜጎች ለማኅበራዊ ፍትህ (ኢዜማ) — የአሌ ዞን አባልነት ምዝገባ ተጀምሯል!
+
+በአሌ ዞን (ቆላንጎ ዙሪያ እና ቆላንጎ ከተማ) የምትኖሩ ዜጎች በሙሉ በኦንላይን ወይም በአካል በመገኘት የፓርቲው አባል እንድትሆኑ ተጋብዛችኋል።
+
+• የምዝገባ ሊንክ (Online Registration): ${url}
+• የአባልነት ደረጃዎች: Gold | Silver | Bronze Stage Membership
+• የዞን ጽ/ቤት አድራሻ: ቆላንጎ ከተማ፣ ዳጋዬቶ (ከአደባባዩ 100 ሜትር ከፍ ብሎ)
+• ስልክ ቁጥር: +251973899207
+• ይፋዊ ድረ-ገጽ: https://ezemaparty.org/
+
+Official Membership Registration — EZEMA Ale Zone (South Ethiopia)
+• Register Online: ${url}
+• Local Office: Kolango Town, Dagayeto, 100 meter above the square
+• Phone: +251973899207
+
+#ኢዜማ #EZEMA #AleZone #Kolango #SouthEthiopia`;
+      navigator.clipboard.writeText(post).then(() => showToast("Facebook announcement copied to clipboard!"));
+    };
+
+    window.switchView = function(view) {
+      const regView = document.getElementById("view-register");
+      const conView = document.getElementById("view-console");
+      const tabReg = document.getElementById("tab-register");
+      const tabCon = document.getElementById("tab-console");
+
+      if (view === "register") {
+        regView.classList.remove("hidden");
+        conView.classList.add("hidden");
+        tabReg.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition";
+        tabCon.className = "px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      } else {
+        regView.classList.add("hidden");
+        conView.classList.remove("hidden");
+        tabCon.className = "px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition";
+        tabReg.className = "px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+        renderConsole();
+      }
+    };
+
+    window.updateKebeleOptions = function() {
+      const woredaSelect = document.getElementById("woreda");
+      const customWoreda = document.getElementById("customWoreda");
+      const kebeleSelect = document.getElementById("kebele");
+      const customKebele = document.getElementById("customKebele");
+      const val = woredaSelect.value;
+
+      if (val === "Other") {
+        customWoreda.classList.remove("hidden");
+        customWoreda.required = true;
+        kebeleSelect.innerHTML = '<option value="Other">Other / Specify</option>';
+        customKebele.classList.remove("hidden");
+        customKebele.required = true;
+        return;
+      }
+
+      customWoreda.classList.add("hidden");
+      customWoreda.required = false;
+
+      const list = KEBELES_BY_WOREDA[val] || [];
+      kebeleSelect.innerHTML = list.map(k => `<option value="${k}">${k}</option>`).join("") +
+        '<option value="Other">Other / Specify</option>';
+      customKebele.classList.add("hidden");
+      customKebele.required = false;
+    };
+
+    window.toggleCustomKebele = function() {
+      const kebeleSelect = document.getElementById("kebele");
+      const customKebele = document.getElementById("customKebele");
+      if (kebeleSelect.value === "Other") {
+        customKebele.classList.remove("hidden");
+        customKebele.required = true;
+      } else {
+        customKebele.classList.add("hidden");
+        customKebele.required = false;
+      }
+    };
+
+    function loadLocalData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (Array.isArray(saved) && saved.length > 0) {
+          registrations = saved;
+        } else {
+          registrations = [
+            {
+              id: "EZ-ALE-1001",
+              fullName: "Tsegaye Alemu Daka",
+              age: 34,
+              sex: "Male",
+              region: "South Ethiopia",
+              zone: "Ale",
+              woreda: "Kolango Ketema",
+              kebele: "Kolango",
+              track: "Gold Stage Membership",
+              branchStatus: "Local Coordinator Interest",
+              phone: "+251911223344",
+              createdAt: new Date().toISOString()
+            },
+            {
+              id: "EZ-ALE-1002",
+              fullName: "Meseret Bekele Guma",
+              age: 28,
+              sex: "Female",
+              region: "South Ethiopia",
+              zone: "Ale",
+              woreda: "Kolango Zuriya",
+              kebele: "Addis Oltima",
+              track: "Silver Stage Membership",
+              branchStatus: "New Member Applicant",
+              phone: "+251922334455",
+              createdAt: new Date().toISOString()
+            }
+          ];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+        }
+        comments = JSON.parse(localStorage.getItem(COMMENTS_KEY) || "[]");
+      } catch (e) {
+        registrations = [];
+      }
+      updateCounts();
+      renderComments();
+    }
+
+    function updateCounts() {
+      document.getElementById("header-count").textContent = registrations.length;
+      document.getElementById("comment-count").textContent = comments.length;
+    }
+
+    window.toggleLike = function() {
+      liked = !liked;
+      likes += liked ? 1 : -1;
+      document.getElementById("like-count").textContent = likes;
+    };
+
+    window.addComment = async function() {
+      const author = document.getElementById("comment-author").value.trim() || "Community Member";
+      const text = document.getElementById("comment-text").value.trim();
+      if (!text) return;
+
+      const entry = { author, text, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) };
+      document.getElementById("comment-text").value = "";
+
+      if (useCloud && db) {
+        try {
+          await addDoc(collection(db, `artifacts/${window.__app_id}/public/data/ezema_ale_zone_comments`), {
+            ...entry,
+            createdAt: serverTimestamp()
+          });
+          return;
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      comments.push(entry);
+      localStorage.setItem(COMMENTS_KEY, JSON.stringify(comments));
+      updateCounts();
+      renderComments();
+    };
+
+    function renderComments() {
+      const list = document.getElementById("comments-list");
+      if (!comments.length) {
+        list.innerHTML = '<p class="text-xs text-slate-400">No notes yet. Ask a question about Kolango registration.</p>';
+        return;
+      }
+      list.innerHTML = comments.map(c => `
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex justify-between font-semibold text-slate-800">
+            <span>${escapeHtml(c.author)}</span>
+            <span class="text-slate-400 font-normal">${escapeHtml(c.time || "")}</span>
+          </div>
+          <p class="text-slate-600 mt-0.5">${escapeHtml(c.text)}</p>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    document.getElementById("registration-form").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const woredaRaw = document.getElementById("woreda").value;
+      const woreda = woredaRaw === "Other" ? document.getElementById("customWoreda").value.trim() : woredaRaw;
+      const kebeleRaw = document.getElementById("kebele").value;
+      const kebele = kebeleRaw === "Other" ? document.getElementById("customKebele").value.trim() : kebeleRaw;
+      const track = document.querySelector('input[name="track"]:checked')?.value || "Bronze Stage Membership";
+
+      const record = {
+        id: "EZ-ALE-" + Math.floor(1000 + Math.random() * 9000),
+        fullName: document.getElementById("fullName").value.trim(),
+        age: Number(document.getElementById("age").value),
+        sex: document.getElementById("sex").value,
+        region: document.getElementById("region").value.trim(),
+        zone: document.getElementById("zone").value.trim(),
+        woreda,
+        kebele,
+        track,
+        branchStatus: document.getElementById("branchStatus").value,
+        phone: document.getElementById("applicantPhone").value.trim() || "Not provided",
+        createdAt: new Date().toISOString()
+      };
+
+      if (useCloud && db) {
+        try {
+          await addDoc(collection(db, `artifacts/${window.__app_id}/public/data/ezema_ale_zone_registrations`), {
+            ...record,
+            serverCreatedAt: serverTimestamp()
+          });
+        } catch (err) {
+          console.error("Cloud save failed, falling back to local:", err);
+          registrations.unshift(record);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+        }
+      } else {
+        registrations.unshift(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+      }
+
+      updateCounts();
+      showConfirmationSlip(record);
+      showToast("Registration recorded successfully!");
+    });
+
+    function showConfirmationSlip(rec) {
+      document.getElementById("slip-id").textContent = rec.id;
+      document.getElementById("slip-name").textContent = rec.fullName;
+      document.getElementById("slip-demographics").textContent = `${rec.age} yrs • ${rec.sex}`;
+      document.getElementById("slip-track").textContent = rec.track;
+      document.getElementById("slip-region-zone").textContent = `${rec.region} / ${rec.zone}`;
+      document.getElementById("slip-woreda").textContent = rec.woreda;
+      document.getElementById("slip-kebele").textContent = rec.kebele;
+      document.getElementById("slip-status").textContent = rec.branchStatus;
+      document.getElementById("slip-phone").textContent = rec.phone;
+
+      const card = document.getElementById("confirmation-card");
+      card.classList.remove("hidden");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    window.resetFormForNext = function() {
+      document.getElementById("registration-form").reset();
+      document.getElementById("region").value = "South Ethiopia";
+      document.getElementById("zone").value = "Ale";
+      updateKebeleOptions();
+      document.getElementById("confirmation-card").classList.add("hidden");
+    };
+
+    window.renderConsole = function() {
+      const search = document.getElementById("filter-search").value.toLowerCase().trim();
+      const fWoreda = document.getElementById("filter-woreda").value;
+      const fTrack = document.getElementById("filter-track").value;
+      const fSex = document.getElementById("filter-sex").value;
+
+      const filtered = registrations.filter(r => {
+        if (fWoreda && r.woreda !== fWoreda) return false;
+        if (fTrack && r.track !== fTrack) return false;
+        if (fSex && r.sex !== fSex) return false;
+        if (search) {
+          const hay = `${r.id} ${r.fullName} ${r.kebele} ${r.woreda} ${r.phone}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      // Update KPIs from full registrations
+      const zuriyaCount = registrations.filter(r => r.woreda === "Kolango Zuriya").length;
+      const ketemaCount = registrations.filter(r => r.woreda === "Kolango Ketema").length;
+      const goldCount = registrations.filter(r => r.track === "Gold Stage Membership").length;
+      const silverCount = registrations.filter(r => r.track === "Silver Stage Membership").length;
+      const bronzeCount = registrations.filter(r => r.track === "Bronze Stage Membership").length;
+      const avgAge = registrations.length
+        ? Math.round(registrations.reduce((acc, r) => acc + (Number(r.age) || 0), 0) / registrations.length)
+        : "—";
+
+      document.getElementById("kpi-total").textContent = registrations.length;
+      document.getElementById("kpi-woreda").textContent = `${zuriyaCount} / ${ketemaCount}`;
+      document.getElementById("kpi-tracks").textContent = `${goldCount} / ${silverCount} / ${bronzeCount}`;
+      document.getElementById("kpi-age").textContent = avgAge === "—" ? "—" : `${avgAge} yrs`;
+
+      const tbody = document.getElementById("registry-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-400">No matching registration records found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-mono font-semibold text-emerald-800">${escapeHtml(r.id)}</td>
+          <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(r.fullName)}</td>
+          <td class="py-3 px-4 text-slate-600">${escapeHtml(String(r.age))} • ${escapeHtml(r.sex)}</td>
+          <td class="py-3 px-4 text-slate-700">${escapeHtml(r.woreda)} — <strong>${escapeHtml(r.kebele)}</strong></td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+              ${escapeHtml(r.track.replace(" Membership", ""))}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-slate-600">${escapeHtml(r.branchStatus)}</td>
+          <td class="py-3 px-4 text-slate-600">${escapeHtml(r.phone)}</td>
+        </tr>
+      `).join("");
+    };
+
+    window.exportCSV = function() {
+      const headers = ["ID", "Full Name", "Age", "Sex", "Region", "Zone", "Woreda/Town", "Kebele", "Participation Track", "Branch Status", "Phone", "Office Address", "Office Phone"];
+      const rows = registrations.map(r => [
+        r.id, r.fullName, r.age, r.sex, r.region, r.zone, r.woreda, r.kebele, r.track, r.branchStatus, r.phone,
+        "Kolango town, Dagayeto, 100 meter above the square", "+251973899207"
+      ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
+
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ezema_ale_zone_members.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("CSV exported!");
+    };
+
+    window.clearAllRecords = function() {
+      if (useCloud) {
+        showToast("Cloud records cannot be wiped from client button.");
+        return;
+      }
+      localStorage.removeItem(STORAGE_KEY);
+      registrations = [];
+      updateCounts();
+      renderConsole();
+      showToast("Local records cleared.");
+    };
+
+    async function initFirebaseIfConfigured() {
+      if (!window.__firebase_config || !window.__firebase_config.apiKey) {
+        return false;
+      }
+      try {
+        const app = initializeApp(window.__firebase_config);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+        await signInAnonymously(auth);
+
+        const badge = document.getElementById("sync-badge");
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Live Cloud Sync';
+
+        useCloud = true;
+
+        const regRef = query(collection(db, `artifacts/${window.__app_id}/public/data/ezema_ale_zone_registrations`), orderBy("serverCreatedAt", "desc"));
+        onSnapshot(regRef, (snap) => {
+          registrations = snap.docs.map(d => d.data());
+          updateCounts();
+          renderConsole();
+        });
+
+        const comRef = query(collection(db, `artifacts/${window.__app_id}/public/data/ezema_ale_zone_comments`), orderBy("createdAt", "asc"));
+        onSnapshot(comRef, (snap) => {
+          comments = snap.docs.map(d => d.data());
+          updateCounts();
+          renderComments();
+        });
+
+        return true;
+      } catch (err) {
+        console.warn("Firebase initialization skipped:", err);
+        return false;
+      }
+    }
+
+    // Boot
+    updateKebeleOptions();
+    initFirebaseIfConfigured().then(connected => {
+      if (!connected) {
+        loadLocalData();
+      }
+    });
+  </script>
+</body>
+</html>
